@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+  <h2>{{ data.commodity }} — {{ data.direction }}</h2>
+    <form method="GET">
+        <select name="search_item" onchange="this.form.submit()">
+            {% for c in commodities %}
+            <option value="{{ c }}" {% if c == data.commodity %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="chart_type">
+            <option value="line"  {% if chart_type == 'line'  %}selected{% endif %}>Line</option>
+            <option value="bar"   {% if chart_type == 'bar'   %}selected{% endif %}>Bar</option>
+            <option value="radar" {% if chart_type == 'radar' %}selected{% endif %}>Radar</option>
+        </select>
+
+        <input name="start" type="number" placeholder="Start year" value="{{ start_year or '' }}">
+        <input name="end" type="number" placeholder="End year" value="{{ end_year or '' }}">
+
+        <button type="submit">Update</button>
+    </form>
+  <canvas id="myChart"></canvas>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    
+    const metric = {{ data.metrics[0] | tojson }};
+
+    new Chart(document.getElementById('myChart'), {
+    type: '{{ chart_type }}',
+    data: {
+        labels: metric.points.map(p => p.year),
+        datasets: [{
+        label: metric.name,
+        data: metric.points.map(p => p.value),
+        borderColor: '#16a34a',
+        backgroundColor: 'rgba(22, 163, 74, 0.7)'
+        }]
+    },
+    options: {
+        scales: {
+        y: { beginAtZero: false }
+        },
+        plugins: {
+        legend: { display: false },
+        // this sets the chart background color
+        customCanvasBackgroundColor: {
+            color: '#ded3c1'  
+        }
+        }
+    },
+    plugins: [{
+        id: 'customCanvasBackgroundColor',
+        beforeDraw: (chart) => {
+        const ctx = chart.canvas.getContext('2d');
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-over';
+        ctx.fillStyle = '#ded3c1';  
+        ctx.fillRect(0, 0, chart.width, chart.height);
+        ctx.restore();
+        }
+    }]
+    });
+  </script>
+
+</body>
+</html>

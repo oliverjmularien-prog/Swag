@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Landing Page - Agritrend{% endblock %}
+
+{% block content %}
+<div class="index-hero">
+    <h1>Welcome to Agritrend</h1>
+    <p>See The Trend, Grow Smarter</p>
+    
+      <h3 style="margin-top: 50px;">Let's Get Started!</h3>
+
+    <div class="category-buttons">
+        <a href="{{ url_for('auth.login') }}" class="btn btn-category">Login (past user)</a>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-category">Register (new user)</a>
+    </div>
+</div> 
+
+<img src="https://landinstitute.org/wp-content/uploads/2025/05/perennial-grain-on-isolated-background-900x615.png" 
+     alt="pieces of grain" 
+     class="bottom-grain">
+{% endblock %}  

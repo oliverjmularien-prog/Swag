@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}Search - Agritrend{% endblock %}
+
+{% block content %}
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">A</div>
+      <div>
+        <div>Dataset Search</div>
+        <div class="muted">Explore the full records table outside a personal dashboard.</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="{{ url_for('index') }}">Landing</a>
+      <a href="{{ url_for('dashboard.dashboard') }}">Dashboard</a>
+    </nav>
+  </header>
+
+  <section class="page-header">
+    <div>
+      <div class="eyebrow">Search</div>
+      <h1 class="page-title">Filter by commodity, state, and years.</h1>
+    </div>
+  </section>
+
+  <section class="search-grid">
+    <aside class="panel">
+      <div class="eyebrow">Analysis Options</div>
+                
+        <label for="menu_choice">Select Action</label>
+        <select name="menu_choice" id="menu_choice" style="width: 100%; margin-bottom: 5px; padding: 8px;" onchange="toggleFilters()">
+            <option value="1">1. Show summary of all trends</option>
+            <option value="2">2. Show top growing commodities</option>
+            <option value="3">3. Show declining commodities</option>
+            <option value="4">4. View specific commodity trend</option>
+            <option value="5">5. Compare Commodities</option>
+            <option value="6">6. Set year range filter</option>
+            <option value="7">7. Set state filter</option>
+        </select>
+
+        <div id="group-compare" class="filter-group" style="display:none;">
+            <label for="compare_commodities">Commodities to Compare</label>
+            <input name="compare_commodities" id="compare_commodities" type="text" placeholder="Enter commodity names separated by commas // Ex: CORN,WHEAT,SOYBEANS" />
+        </div>
+
+        <div id="group-commodity" class="filter-group" style="display:none;">
+            <label for="commodity_name">Commodity Name</label>
+            <input name="commodity_name" id="commodity_name" type="text" placeholder="e.g. CORN" />
+        </div>
+
+        <div id="group-state" class="filter-group" style="display:none;">
+            <label for="state_input">State(s)</label>
+            <input name="state_input" id="state_input" type="text" placeholder="Enter state name(s) separated by spaces // Ex: MAINE VERMONT  or  NEW HAMPSHIRE MAINE" />
+        </div>
+
+        <div id="group-years" class="filter-group" style="display:none;">
+            <label for="start_year">Start Year (between 2018 and 2025)</label>
+            <input name="start_year" id="start_year" type="number" placeholder="2018" />
+            <label for="end_year">End Year</label>
+            <input name="end_year" id="end_year" type="number" placeholder="2025" />
+        </div>
+
+      <div>
+        <div id="state-names" style="display:none"> 
+          <h1 class="eyebrow">State Options: VERMONT, MAINE, NEW HAMPSHIRE </h1>
+        </div>
+      </div>
+      
+      <div>
+        <div id="state-lock" style="display:none"> 
+          <h1 class="eyebrow">State will be locked until cleared! Now choose a state to narrow and pinpoint your data.</h1>
+        </div>
+      </div>
+
+      <div>
+        <div id="year-lock" style="display:none"> 
+          <h1 class="eyebrow">Year will be locked until cleared! Now choose a year to pinpoint your data.</h1>
+        </div>
+      </div>
+
+      <button class="button-primary" type="button" onclick="runAnalysis()">Run Analysis</button>
+
+      <div id="show-commodities" style="display:none;">
+          <div class="hero-actions">
+            <button class="button-primary" type="button" onclick="runAnalysis('show_commodities')">Show Commodity Options</button>
+          </div>
+      </div>
+
+      <a href="{{ url_for('search.search') }}" class="button" style="text-decoration: none; font-size: 0.8em; color: gray; margin-left: 10px;">
+        Reset Page
+      </a>
+
+    </aside>
+
+    <article class="table-card">
+      <div class="eyebrow">Analysis Output</div>
+      
+      {% if result %}
+      <div class="result-display">
+          <h3>Analysis Results</h3>
+          <pre>{{ result }}</pre> 
+      </div>
+      {% else %}
+      <div class="info-message">
+          Select an action and filters on the left, then click <strong>Run Analysis</strong> to see results.
+      </div>
+      {% endif %}
+    </article> </section> </div> <script>
+function toggleFilters() {
+    const choice = document.getElementById('menu_choice').value;
+    const allGroups = [
+        'group-compare', 'group-commodity', 'group-state', 'group-years', 
+        'show-commodities', 'state-names', 'state-lock', 'year-lock'
+    ];
+
+    allGroups.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+    });
+
+    if (choice === "4") {
+        document.getElementById('group-commodity').style.display = 'block';
+        document.getElementById('show-commodities').style.display = 'block'; 
+    } else if (choice === "5") {
+        document.getElementById('group-compare').style.display = 'block';       
+    } else if (choice === "6") {
+        document.getElementById('group-years').style.display = 'block';
+        document.getElementById('year-lock').style.display = 'block';
+    } else if (choice === "7") {
+        document.getElementById('group-state').style.display = 'block';
+        document.getElementById('state-names').style.display = 'block';
+        document.getElementById('state-lock').style.display = 'block';
+    }
+}
+
+async function runAnalysis(actionType = null) {
+    const payload = {
+        menu_choice: document.getElementById('menu_choice').value,
+        commodity_name: document.getElementById('commodity_name').value,
+        compare_commodities: document.getElementById('compare_commodities').value,
+        state_input: document.getElementById('state_input').value,
+        start_year: document.getElementById('start_year').value,
+        end_year: document.getElementById('end_year').value,
+        action: actionType
+    };
+
+    const response = await fetch('/api/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+
+    const data = await response.json();
+
+    const resultBox = document.querySelector('.table-card');
+    resultBox.innerHTML = `
+        <div class="eyebrow">Analysis Output</div>
+        <div class="result-display">
+            <h3>Analysis Results</h3>
+            <pre>${data.result}</pre> 
+        </div>
+    `;
+}
+
+document.addEventListener('DOMContentLoaded', toggleFilters);
+</script>
+{% endblock %}

@@ -1,0 +1,39 @@
+erDiagram
+    AGRICULTURE_RECORD {
+        string program
+        int year
+        string state
+        string commodity
+        string data_item
+        double value
+        string unit
+    }
+
+    TREND {
+        string commodity
+        string state
+        int start_year
+        int end_year
+    }
+
+    METRIC {
+        string data_item
+        string unit
+        double percent_change
+        string direction
+    }
+
+    DATA_POINT {
+        int year
+        double value
+    }
+
+    REPORT {
+        string title
+        string summary
+    }
+
+    AGRICULTURE_RECORD ||--o{ TREND : "analyzed_into"
+    TREND ||--o{ METRIC : contains
+    METRIC ||--o{ DATA_POINT : contains
+    REPORT ||--o{ TREND : includes

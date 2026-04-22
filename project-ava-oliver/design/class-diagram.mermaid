@@ -1,0 +1,116 @@
+classDiagram
+    class Agritrend {
+        -dataLoader: DataLoader
+        -dataAnalyzer: DataAnalyzer
+        -visualizer: DataVisualizer
+        +run()
+        +loadData()
+        +analyzeData()
+        +displayResults()
+    }
+
+    class DataLoader {
+        -filePath: String
+        -rawData: List~AgricultureRecord~
+        +loadCSV(filePath: String): List~AgricultureRecord~
+        +parseRecord(row: String): AgricultureRecord
+        +validateData(): Boolean
+    }
+
+    class AgricultureRecord {
+        -program: String
+        -year: Integer
+        -state: String
+        -county: String
+        -commodity: String
+        -dataItem: String
+        -value: Double
+        -unit: String
+        +getYear(): Integer
+        +getState(): String
+        +getCommodity(): String
+        +getValue(): Double
+    }
+
+    class DataAnalyzer {
+        -records: List~AgricultureRecord~
+        -trends: List~Trend~
+        +analyzeTrends(records: List~AgricultureRecord~): List~Trend~
+        +calculateYearOverYearChange(commodity: String, state: String): Double
+        +getAverageProduction(commodity: String): Double
+        +filterByCommodity(commodity: String): List~AgricultureRecord~
+        +filterByState(state: String): List~AgricultureRecord~
+        +filterByYear(year: Integer): List~AgricultureRecord~
+    }
+
+    class Trend {
+        -commodity: String
+        -state: String
+        -startYear: Integer
+        -endYear: Integer
+        -metrics: List~Metric~
+        +getMetrics(): List~Metric~
+        +getMetricByType(dataItem: String): Metric
+    }
+
+    class Metric {
+        -dataItem: String
+        -unit: String
+        -dataPoints: List~DataPoint~
+        -percentChange: Double
+        +getPercentChange(): Double
+        +getDirection(): String
+        +getDataPoints(): List~DataPoint~
+        +getUnit(): String
+    }
+
+    class DataPoint {
+        -year: Integer
+        -value: Double
+        +getYear(): Integer
+        +getValue(): Double
+    }
+
+    class DataVisualizer {
+        -trends: List~Trend~
+        +displayTrendChart(trend: Trend): void
+	+displayComparison(commodities: List~String~, states: List~String~): void
+        +displayStateComparison(commodity: String, states: List~String~): void
+        +generateReport(trends: List~Trend~): void
+    }
+
+    class TrendChart {
+        -trend: Trend
+        -chartType: String
+        +render(): void
+        +exportToImage(filePath: String): void
+    }
+
+    class ComparisonChart {
+        -dataPoints: List~DataPoint~
+        -categories: List~String~
+        +render(): void
+        +exportToImage(filePath: String): void
+    }
+
+    class Report {
+        -title: String
+        -trends: List~Trend~
+        -summary: String
+        +generateHTML(): String
+        +generatePDF(): void
+        +exportToFile(filePath: String): void
+    }
+
+    Agritrend --> DataLoader
+    Agritrend --> DataAnalyzer
+    Agritrend --> DataVisualizer
+    DataLoader --> AgricultureRecord
+    DataAnalyzer --> AgricultureRecord
+    DataAnalyzer --> Trend
+    Trend --> Metric
+    Metric --> DataPoint
+    DataVisualizer --> Trend
+    DataVisualizer --> TrendChart
+    DataVisualizer --> ComparisonChart
+    DataVisualizer --> Report

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login - Agritrend{% endblock %}
+
+{% block content %}
+<main class="form-wrap">
+    <section class="form-card">
+        {% if error %}
+            <div style="color: var(--danger-color); background-color: #fee2e2; padding: 1rem; border: 1px solid #fca5a5; border-radius: 5px; margin-bottom: 1.5rem; text-align: center; font-size: 0.9rem;">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <div class="eyebrow">Staff Access</div>
+        <h1>Admin Login</h1>
+        <p class="subtitle">
+            Enter your administrative credentials to access the dataset management tools.
+        </p>
+
+        <form method="POST">
+            <label for="username">Admin Username</label>
+            <input id="username" name="username" type="text" placeholder="Username" required />
+            
+            <label for="password">Admin Password</label>
+            <input id="password" name="password" type="password" placeholder="Password" required />
+
+            <div class="hero-actions">
+                <button class="btn btn-primary" type="submit" name="action" value="login" style="width: 100%; border: none; cursor: pointer;">
+                    Access Terminal
+                </button>
+            </div>
+
+            <p class="muted" style="margin-top: 1.5rem; font-size: 0.8rem; text-align: center;">
+                <a href="{{ url_for('index') }}" style="color: var(--text-secondary);">Return to Site</a>
+            </p>
+        </form>
+    </section>
+</main>
+{% endblock %}

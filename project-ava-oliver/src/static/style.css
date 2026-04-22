@@ -1,0 +1,641 @@
+    /* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* CSS pseudo-class selector for the document's <html> element
+    Defines CSS custom properites (or variables) to be reused throughout the stylesheet */
+:root {
+    --primary-color: #6b8f5e;
+    --secondary-color: #084100;
+    --danger-color: #dc2626;
+    --success-color: #16a34a;
+    --background: #ffffff;
+    --card-background: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background-color: var(--background);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+/* Navigation */
+.navbar {
+    background-color: var(--card-background);
+    box-shadow: var(--shadow);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+/* Container */
+.container {
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: calc(100vh - 200px);
+    padding-bottom: 0;
+    width: 100%;
+    max-width: 1200px;
+    border-radius: 15px;
+
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 3rem 0;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+/* Alerts */
+.alert {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.alert-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+/* Buttons */
+.btn {
+    color: #6b5c4e;
+    font-size: 0.9rem;
+    text-decoration: none;
+    padding: 0.7rem 1rem;
+    border-radius: 5px;
+    transition: background 0.2s;
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #6b8f5e;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #6b8f5e;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #b91c1c;
+}
+
+.btn-large {
+    padding: 0.75rem 2rem;
+    font-size: 1.1rem;
+}
+
+.btn-category {
+    background-color: white;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-category:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Categories Filter */
+.categories-filter {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.category-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+
+/* Error Page */
+.error-page {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.error-page h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--danger-color);
+}
+
+.error-message {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.error-page p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+.error-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-secondary);
+}
+
+.empty-state p {
+    font-size: 1.1rem;
+}
+
+.empty-state a {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* Footer */
+footer {
+    background-color: var(--card-background);
+    text-align: center;
+    padding: 20px;
+    margin-top: 0; /* Changed from 4rem to 0 */
+    color: var(--text-secondary);
+    box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.1);
+    position: relative; /* Add this */
+    z-index: 10; /* Add this to ensure footer stays on top */
+}
+
+/* ========================
+   Admin Dashboard Styles
+   Scoped inside .shell to avoid affecting other pages 
+   ~~ Feel free to edit! ~~
+   ======================== */
+.shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 2rem;
+    gap: 2rem;
+}
+
+/* Topbar */
+.shell .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--card-background);
+    padding: 1rem 2rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+}
+
+.shell .topbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.shell .topbar .brand-badge {
+    width: 50px;
+    height: 50px;
+    background-color: var(--primary-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.5rem;
+    border-radius: 50%;
+}
+
+.shell .topbar .muted {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.shell .topbar .nav a {
+    margin-left: 1.5rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.shell .topbar .nav a:hover {
+    color: var(--primary-color);
+}
+
+/* Admin Grid Layout */
+.shell .admin-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+}
+
+/* Panel (left side) */
+.shell .panel {
+    background-color: var(--card-background);
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+}
+
+.shell .panel .eyebrow {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.shell .panel label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.shell .panel input {
+    width: 100%;
+    padding: 0.5rem;
+    margin-top: 0.3rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.3rem;
+    outline: none;
+}
+
+.shell .panel input:focus {
+    border-color: var(--primary-color);
+}
+
+/* Buttons */
+.shell .panel .button-primary {
+    margin-top: 0rem;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.3rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.shell .panel .button-primary:hover {
+    background-color: #1d4ed8;
+}
+
+/* Table Card (right side) */
+.shell .table-card {
+    background-color: var(--card-background);
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+}
+
+.shell .table-card table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.shell .table-card th,
+.shell .table-card td {
+    text-align: left;
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.shell .table-card th {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.shell .table-card td {
+    color: var(--text-secondary);
+}
+
+.shell .table-card .danger-link {
+    color: var(--danger-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.shell .table-card .danger-link:hover {
+    text-decoration: underline;
+}
+
+/* Register page styles */
+    .form-wrap {
+        display: flex;
+        justify-content: center;
+        padding: 3rem 1rem;
+    }
+ 
+    .form-card {
+        background: #ffffff;
+        border: 1px solid #e0d8cc;
+        border-radius: 8px;
+        padding: 2.5rem;
+        width: 100%;
+        max-width: 440px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+ 
+    .eyebrow {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #6b8f5e;
+        margin-bottom: 0.5rem;
+    }
+ 
+    .form-card h1 {
+        font-size: 1.5rem;
+        color: #2c1a0e;
+        margin-bottom: 0.5rem;
+    }
+ 
+    .subtitle {
+        font-size: 0.9rem;
+        color: #6b5c4e;
+        margin-bottom: 1.8rem;
+        line-height: 1.6;
+    }
+ 
+    .form-card label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #2c1a0e;
+        margin-bottom: 0.3rem;
+        margin-top: 1rem;
+    }
+ 
+    .form-card input[type="text"],
+    .form-card input[type="email"],
+    .form-card input[type="password"] {
+        width: 100%;
+        padding: 0.65rem 0.85rem;
+        border: 1px solid #d0c8bb;
+        border-radius: 5px;
+        font-size: 0.95rem;
+        color: #1a110a;
+        background: #faf6ee;
+        box-sizing: border-box;
+        transition: border-color 0.2s;
+    }
+ 
+    .form-card input:focus {
+        outline: none;
+        border-color: #6b8f5e;
+        background: #fff;
+    }
+ 
+    .hero-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 1.8rem;
+        align-items: center;
+    }
+
+/* about page */
+<style>
+    .about-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 3rem 1rem;
+        gap: 1.5rem;
+    }
+ 
+    .about-card {
+        background: #ffffff;
+        border: 1px solid #e0d8cc;
+        border-radius: 8px;
+        padding: 2.5rem;
+        width: 100%;
+        max-width: 680px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+ 
+    .eyebrow {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #6b8f5e;
+        margin-bottom: 0.5rem;
+    }
+ 
+    .about-card h1 {
+        font-size: 1.5rem;
+        color: #2c1a0e;
+        margin-bottom: 0.5rem;
+    }
+ 
+    .about-card h2 {
+        font-size: 1.1rem;
+        color: #2c1a0e;
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+        padding-bottom: 0.4rem;
+        border-bottom: 1px solid #e0d8cc;
+    }
+ 
+    .about-card h3 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #2c1a0e;
+        margin-top: 1rem;
+        margin-bottom: 0.3rem;
+    }
+ 
+    .about-card p {
+        font-size: 0.9rem;
+        color: #6b5c4e;
+        line-height: 1.7;
+        margin-bottom: 0.5rem;
+    }
+ 
+    .about-card ul,
+    .about-card ol {
+        padding-left: 1.2rem;
+        color: #6b5c4e;
+        font-size: 0.9rem;
+        line-height: 1.9;
+    }
+ 
+    .about-card li {
+        margin-bottom: 0.2rem;
+    }
+ 
+    .about-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+.bottom-grain {
+    display: block;
+    margin: 0 auto;
+    margin-bottom: -2rem; 
+    position: relative;
+    z-index: 1; 
+    vertical-align: bottom;
+    width: 100%; 
+    max-width: 600px;
+}
+
+.index-hero {
+    /* Replace 'agriculture-bg.jpg' with your image in static/images/ */
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://images.stockcake.com/public/5/8/1/581fa059-978f-4a54-8698-7dcd4ede1be8_large/sunset-over-farm-stockcake.jpg'); 
+    
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* This creates a cool parallax scrolling effect */
+    
+    padding: 6rem 2rem; /* Extra padding to make the image big and bold */
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    color: white !important; /* Forces text to be white against the dark image */
+    text-align: center;
+    border-radius: 0;
+}
+
+.about-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Centers cards horizontally */
+        padding: 4rem 1rem;  /* More space at top and bottom */
+        gap: 2.5rem;         /* Adds consistent space between cards */
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+ 
+    /* Improves the card spacing and internal layout */
+    .about-card {
+        background: #ffffff;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 3rem;       /* More internal padding for a "premium" feel */
+        width: 100%;
+        max-width: 800px;    /* Keeps text lines from getting too long to read */
+        box-shadow: var(--shadow);
+    }
+
+    .about-card h1 {
+        margin-bottom: 1.5rem;
+    }
+
+    .about-card h2 {
+        margin-bottom: 1.2rem;
+        color: var(--primary-color);
+    }
+
+    .about-card p {
+        margin-bottom: 1rem;
+        line-height: 1.8; /* Improves readability */
+    }
+
+    .about-card ul, .about-card ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .about-card li {
+        margin-bottom: 0.8rem;
+    }
+
+    /* Centers the buttons at the bottom */
+    .about-actions {
+        display: flex;
+        gap: 1.5rem;
+        margin-top: 2rem;
+        justify-content: center; /* Centers the buttons */
+    }

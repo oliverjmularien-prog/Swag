@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+  <h2>{{ title }}</h2>
+
+  <form method="GET">
+    <select name="chart_type">
+      <option value="bar"  {% if chart_type == 'bar'  %}selected{% endif %}>Bar</option>
+      <option value="line" {% if chart_type == 'line' %}selected{% endif %}>Line</option>
+    </select>
+    <button type="submit">Update</button>
+  </form>
+
+  <canvas id="myChart"></canvas>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const data = {{ data | tojson }};
+
+    // pull commodity names and percent changes into two arrays
+    const labels = data.map(d => d.commodity);
+    const values = data.map(d => d.percent_change);
+
+    // green for positive, red for negative
+    const colors = values.map(v => v >= 0 ? 'rgba(22, 163, 74, 0.7)' : 'rgba(239, 68, 68, 0.7)');
+
+    new Chart(document.getElementById('myChart'), {
+    type: '{{ chart_type }}',
+    data: {
+        labels: labels,
+        datasets: [{
+        label: '% Change',
+        data: values,
+        backgroundColor: colors,
+        borderColor: colors
+        }]
+    },
+    options: {
+        color: 'black',
+        scales: {
+        y: { ticks: { color: 'black' } },
+        x: { ticks: { color: 'black' } }
+        }
+    },
+    plugins: [{
+        id: 'customCanvasBackgroundColor',
+        beforeDraw: (chart) => {
+        const ctx = chart.canvas.getContext('2d');
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-over';
+        ctx.fillStyle = '#ded3c1';
+        ctx.fillRect(0, 0, chart.width, chart.height);
+        ctx.restore();
+        }
+    }]
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Agritrend{% endblock %}
+
+{% block content %}
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-badge">A</div>
+          <div>
+            <div>Admin Dashboard</div>
+            <div class="muted">Account oversight and user management mockup.</div>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="{{ url_for('admin.admin') }}">Admin Login</a>
+          <a href="{{ url_for('dashboard.dashboard') }}">User Dashboard</a>
+        </nav>
+      </header>
+
+      <section class="admin-grid">
+        <aside class="panel">
+          <div class="eyebrow">Admin Access</div>
+          <label for="admin-user">Admin Username</label>
+          <input id="admin-user" type="text" placeholder="admin" />
+
+          <label for="admin-password">Password</label>
+          <input id="admin-password" type="password" placeholder="Enter admin password" />
+
+          <div class="hero-actions">
+            <button class="button-primary" type="button">Open Admin Dash</button>
+          </div>
+
+          <p class="muted">
+            This mockup keeps login and management on one page for presentation simplicity.
+          </p>
+        </aside>
+
+        <article class="table-card">
+          <div class="eyebrow">Accounts</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Created</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for user in users %}
+              <tr>
+                  <td>{{ user['username'] }}</td>
+                  <td>{{ user['email'] }}</td>
+                  <td>{{ user['created_at'] }}</td>
+                  <td>
+                    <form action="{{ url_for('admin.remove_user', user_id=user['id']) }}" method="post" style="display:inline;">
+                      <button type="submit" class="danger-link btn">Remove User</button>
+                    </form>
+                  </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </article>
+      </section>
+    </div>
+  </body>
+</html>
+{% endblock %}

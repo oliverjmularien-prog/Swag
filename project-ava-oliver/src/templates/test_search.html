@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% block title %}Search - Agritrend{% endblock %}
+{% block content %}
+
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">A</div>
+      <div>
+        <div>Dataset Search</div>
+        <div class="muted">Explore agricultural trends.</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="{{ url_for('index') }}">Landing</a>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    </nav>
+  </header>
+
+  <section class="search-grid">
+    <aside class="panel">
+      <div class="eyebrow">Analysis Options</div>
+
+      <!-- regular POST form, no JS needed -->
+      <form method="POST">
+
+        <label>Select Action</label>
+        <select name="menu_choice" id="menu_choice" onchange="toggleFilters()" style="width:100%; padding:8px; margin-bottom:5px;">
+          <option value="2">Show top growing commodities</option>
+          <option value="3">Show declining commodities</option>
+          <option value="4">View specific commodity</option>
+          <option value="5">Compare two commodities</option>
+        </select>
+
+        <!-- option 4 -->
+        <div id="group-commodity" style="display:none;">
+          <label>Commodity</label>
+          <select name="commodity_name">
+            {% for c in commodities %}
+              <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- option 5 -->
+        <div id="group-compare" style="display:none;">
+          <label>Commodity 1</label>
+          <select name="commodity1">
+            {% for c in commodities %}
+              <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+          </select>
+          <label>Commodity 2</label>
+          <select name="commodity2">
+            {% for c in commodities %}
+              <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <label>Chart Type</label>
+        <select name="chart_type">
+          <option value="line">Line</option>
+          <option value="bar">Bar</option>
+        </select>
+
+        <button class="button-primary" type="submit" style="margin-top:10px;">Run Analysis</button>
+      </form>
+    </aside>
+
+    <article class="table-card">
+      <div class="eyebrow">Analysis Output</div>
+
+      {% if chart_data %}
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3>{{ title }}</h3>
+          {% if 'username' in session %}
+            <!-- only show save button for single commodity (option 4) -->
+            {% if chart_data.commodity %}
+              <form method="POST" action="/api/save_commodity_form">
+                <input type="hidden" name="commodity" value="{{ chart_data.commodity }}">
+                <button class="button-primary" type="submit">Save to Dashboard</button>
+              </form>
+            {% endif %}
+          {% endif %}
+        </div>
+
+        <canvas id="myChart"></canvas>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+          const chartData = {{ chart_data | tojson }};
+          const chartType = '{{ chart_type }}';
+
+          let labels, datasets;
+
+          // single commodity — chartData has .metrics
+          if (chartData.metrics) {
+            const metric = chartData.metrics[0];
+            labels = metric.points.map(p => p.year);
+            datasets = [{
+              label: chartData.commodity,
+              data: metric.points.map(p => p.value),
+              borderColor: '#16a34a',
+              backgroundColor: 'rgba(22,163,74,0.7)'
+            }];
+
+          // top growing/declining — chartData is an array
+          } else if (Array.isArray(chartData) && chartData[0]?.percent_change !== undefined) {
+            labels = chartData.map(d => d.commodity);
+            const colors = chartData.map(d => d.percent_change >= 0 ? 'rgba(22,163,74,0.7)' : 'rgba(239,68,68,0.7)');
+            datasets = [{
+              label: '% Change',
+              data: chartData.map(d => d.percent_change),
+              backgroundColor: colors,
+              borderColor: colors
+            }];
+
+          // compare — chartData is an array with .points
+          } else if (Array.isArray(chartData)) {
+            const colors = ['#16a34a', 'steelblue', '#f97316', '#a855f7'];
+            labels = chartData[0].points.map(p => p.year);
+            datasets = chartData.map((d, i) => ({
+              label: d.commodity,
+              data: d.points.map(p => p.value),
+              borderColor: colors[i],
+              backgroundColor: colors[i],
+              fill: false
+            }));
+          }
+
+          new Chart(document.getElementById('myChart'), {
+            type: chartType,
+            data: { labels, datasets },
+            options: {
+              color: 'black',
+              scales: {
+                y: { ticks: { color: 'black' } },
+                x: { ticks: { color: 'black' } }
+              }
+            },
+            plugins: [{
+              id: 'customCanvasBackgroundColor',
+              beforeDraw: (chart) => {
+                const ctx = chart.canvas.getContext('2d');
+                ctx.save();
+                ctx.globalCompositeOperation = 'destination-over';
+                ctx.fillStyle = '#ded3c1';
+                ctx.fillRect(0, 0, chart.width, chart.height);
+                ctx.restore();
+              }
+            }]
+          });
+        </script>
+
+      {% else %}
+        <div class="info-message">
+          Select an action on the left and click <strong>Run Analysis</strong>.
+        </div>
+      {% endif %}
+    </article>
+  </section>
+</div>
+
+<script>
+  function toggleFilters() {
+    const choice = document.getElementById('menu_choice').value;
+    document.getElementById('group-commodity').style.display = choice === "4" ? 'block' : 'none';
+    document.getElementById('group-compare').style.display = choice === "5" ? 'block' : 'none';
+  }
+  document.addEventListener('DOMContentLoaded', toggleFilters);
+</script>
+
+{% endblock %}

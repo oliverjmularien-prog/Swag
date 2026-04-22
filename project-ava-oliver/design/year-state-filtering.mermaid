@@ -1,0 +1,41 @@
+---
+title: Agritrend - State & Year Filtering Domain Model
+---
+erDiagram
+    DataAnalyzer ||--o| YearRangeFilter : "applies"
+    DataAnalyzer ||--o| StateFilter : "applies"
+    DataAnalyzer ||--o{ AgricultureRecord : "holds"
+    DataAnalyzer ||--o{ FilteredRecord : "produces"
+    
+    YearRangeFilter {
+        int start_year "optional lower bound"
+        int end_year "optional upper bound"
+    }
+    
+    StateFilter {
+        list states "e.g. [MAINE, VERMONT]"
+    }
+    
+    AgricultureRecord {
+        int year
+        string state
+        string commodity
+        float value
+    }
+    
+    FilteredRecord {
+        int year "passes year range"
+        string state "passes state filter"
+        string commodity
+        float value
+    }
+    
+    DataAnalyzer {
+        set_year_range(start end)
+        clear_year_range()
+        set_state_filter(states)
+        clear_state_filter()
+        clear_all_filters()
+        validate_states(states)
+        get_filtered_records()
+    }

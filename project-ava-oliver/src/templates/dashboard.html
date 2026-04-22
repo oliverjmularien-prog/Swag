@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Agritrend{% endblock %}
+
+{% block content %}
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-badge">A</div>
+          <div>
+            <div>Agritrend Dashboard</div>
+            <div class="muted">Signed in as {{username}}</div>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="{{ url_for('search.search') }}">Search Data</a>
+          <a class="button-primary" href="#">Add/Delete Commodity</a>
+          <form action="{{ url_for('auth.logout_user') }}" method="POST">
+              <button type="submit">Logout</button>
+          </form>
+        </nav>
+      </header>
+
+      <section class="page-header">
+        <div>
+          <div class="eyebrow">Personal Dashboard</div>
+          <h1 class="page-title">Tracked commodities at a glance</h1>
+          <p class="subtitle">
+            Summary cards show top movement first, with individual chart modules below.
+          </p>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="card">
+          <div class="eyebrow">Top Growing</div>
+          <ul class="list">
+            <li><span>Milk</span><span class="pill">+14.8%</span></li>
+            <li><span>Maple Syrup</span><span class="pill">+10.6%</span></li>
+            <li><span>Cattle</span><span class="pill">+8.9%</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="eyebrow">Top Declining</div>
+          <ul class="list">
+            <li><span>Barley</span><span class="pill decline">-7.2%</span></li>
+            <li><span>Hay</span><span class="pill decline">-4.1%</span></li>
+            <li><span>Oats</span><span class="pill decline">-2.9%</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="eyebrow">Pinned States</div>
+          <div class="big-number">ME / VT / NH</div>
+          <div class="muted">User dashboard cards can be mixed across tracked states.</div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid" style="margin-top: 24px;">
+        <article class="chart-card">
+          <div class="eyebrow">Milk | Vermont</div>
+          <h2>Production trend</h2>
+          <div class="chart green"></div>
+        </article>
+        <article class="chart-card">
+          <div class="eyebrow">Barley | Maine</div>
+          <h2>Production trend</h2>
+          <div class="chart red"></div>
+        </article>
+        <article class="chart-card">
+          <div class="eyebrow">Maple Syrup | New Hampshire</div>
+          <h2>Production trend</h2>
+          <div class="chart gold"></div>
+        </article>
+        <article class="chart-card">
+          <div class="eyebrow">Corn | Regional</div>
+          <h2>Production trend</h2>
+          <div class="chart green"></div>
+        </article>
+      </section>
+    </div>
+  </body>
+</html>
+{% endblock %}

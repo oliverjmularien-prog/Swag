@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+  <h2>Compare Commodities</h2>
+
+    <form method="GET">
+        <label>Commodity 1</label>
+        <select name="commodity1">
+            {% for c in commodities %}
+            <option value="{{ c }}" {% if c == commodity1 %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Commodity 2</label>
+        <select name="commodity2">
+            {% for c in commodities %}
+            <option value="{{ c }}" {% if c == commodity2 %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="chart_type">
+            <option value="line" {% if chart_type == 'line' %}selected{% endif %}>Line</option>
+            <option value="bar"  {% if chart_type == 'bar'  %}selected{% endif %}>Bar</option>
+        </select>
+
+        <button type="submit">Compare</button>
+    </form>
+
+  <canvas id="myChart"></canvas>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const data = {{ data | tojson }};
+
+    // each commodity gets its own color
+    const colors = ['#16a34a', 'steelblue', '#f97316', '#a855f7', '#ef4444'];
+
+    // each commodity becomes its own dataset
+    const datasets = data.map((commodity, i) => ({
+      label: commodity.commodity,
+      data: commodity.points.map(p => p.value),
+      borderColor: colors[i],
+      backgroundColor: colors[i].replace(')', ', 0.3)').replace('rgb', 'rgba'),
+      fill: false
+    }));
+
+    // use years from first commodity as x axis
+    const labels = data.length > 0 ? data[0].points.map(p => p.year) : [];
+
+    new Chart(document.getElementById('myChart'), {
+      type: '{{ chart_type }}',
+      data: { labels: labels, datasets: datasets },
+      options: {
+        color: 'black',
+        scales: {
+          y: { ticks: { color: 'black' } },
+          x: { ticks: { color: 'black' } }
+        }
+      },
+      plugins: [{
+        id: 'customCanvasBackgroundColor',
+        beforeDraw: (chart) => {
+          const ctx = chart.canvas.getContext('2d');
+          ctx.save();
+          ctx.globalCompositeOperation = 'destination-over';
+          ctx.fillStyle = '#ded3c1';
+          ctx.fillRect(0, 0, chart.width, chart.height);
+          ctx.restore();
+        }
+      }]
+    });
+  </script>
+
+</body>
+</html>

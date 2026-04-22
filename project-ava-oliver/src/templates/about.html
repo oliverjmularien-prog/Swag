@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}About - Agritrend{% endblock %}
+
+{% block content %}
+
+<div class="about-wrap">
+    <div class="about-card">
+        <div class="eyebrow">Agricultural Intelligence</div>
+        <h1>About Agritrend</h1>
+        <p>
+            Agritrend is an agricultural data platform that helps farmers and investors track
+            crop and livestock trends across the United States. Using real USDA program data,
+            Agritrend surfaces long-term patterns so you can make smarter decisions about
+            what to grow, where to invest, and how to plan for the seasons ahead.
+        </p>
+    </div>
+ 
+    <div class="about-card">
+        <h2>What We Track</h2>
+        <ul>
+            <li><strong>Field crops</strong> — corn, soybeans, wheat, cotton, and more</li>
+            <li><strong>Livestock</strong> — cattle, hogs, and poultry inventory and production</li>
+            <li><strong>Specialty segments</strong> — fruits, vegetables, and high-value commodities</li>
+            <li><strong>Granular data</strong> — state and county level breakdowns across multiple years</li>
+        </ul>
+    </div>
+ 
+    <div class="about-card">
+        <h2>Who It's For</h2>
+ 
+        <div style="margin-bottom: 2rem;">
+            <h3>🚜 Farmers &amp; Growers</h3>
+            <p>
+                See which commodities are growing in your state, compare your county against
+                regional averages, and identify declining segments before committing to a new season.
+            </p>
+        </div>
+ 
+        <div>
+            <h3>📈 Agricultural Investors</h3>
+            <p>
+                Track top-growing commodities across multiple states, filter by region to evaluate
+                acquisition targets, and compare multiple crops side by side.
+            </p>
+        </div>
+    </div>
+ 
+    <div class="about-card">
+        <h2>How It Works</h2>
+        <ol>
+            <li><strong>Data Collection</strong> — Pulled from official USDA agricultural surveys.</li>
+            <li><strong>Custom Filtering</strong> — Choose your state, year range, or commodity.</li>
+            <li><strong>Automatic Analysis</strong> — Year-over-year momentum surfaced instantly.</li>
+            <li><strong>Informed Decisions</strong> — Browse interactively or generate reports.</li>
+        </ol>
+ 
+        <div class="about-actions">
+            <a class="btn btn-primary btn-large" href="{{ url_for('search.search') }}">Search Commodities</a>
+            <a class="btn btn-primary btn-large" href="{{ url_for('dashboard.dashboard') }}">View Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

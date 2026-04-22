@@ -1,0 +1,97 @@
+---
+title: Agritrend System Sequence Diagram
+---
+sequenceDiagram
+    actor User
+    participant App as Agritrend Application
+    participant FS as File System
+
+    %% Startup and Data Loading
+    rect rgb(240, 248, 255)
+        note right of User: Application Startup
+        User->>App: python main.py
+        App->>FS: find_data_file() in ../data/
+        FS-->>App: CSV file path
+        App->>FS: load_csv(path)
+        FS-->>App: raw CSV data
+        App->>App: parse & validate records
+        App-->>User: "✓ Loaded 2657 records"
+        App->>App: analyze_trends(combine_states=True)
+        App-->>User: "✓ Identified 24 regional commodity trends"
+        App-->>User: display top growing & declining
+    end
+
+    %% Interactive Mode
+    User->>App: enter interactive mode (y)
+    
+    loop Interactive Menu
+        App-->>User: display menu options [0-11]
+        User->>App: select option
+        
+        alt Option 1: Show Summary
+            App-->>User: display all trends (growing/declining/stable)
+        
+        else Option 2: Top Growing
+            User->>App: enter count (n)
+            App->>App: get_top_growing_commodities(n)
+            App-->>User: ranked list with % change
+        
+        else Option 3: Declining
+            User->>App: enter count (n)
+            App->>App: get_declining_commodities(n)
+            App-->>User: ranked list with % change
+        
+        else Option 4: View Commodity
+            App-->>User: list available commodities
+            User->>App: enter commodity name
+            App->>App: find_trend(commodity)
+            App-->>User: ASCII chart + YoY breakdown
+        
+        else Option 5: Compare Commodities
+            App-->>User: list available commodities
+            User->>App: enter comma-separated names
+            App->>App: build comparison table
+            App-->>User: side-by-side comparison
+        
+        else Option 6: Set Year Range
+            App-->>User: list available years
+            User->>App: enter start_year, end_year
+            App->>App: set_year_range(start, end)
+            App->>App: re-analyze_trends()
+            App-->>User: "✓ Year range set"
+        
+        else Option 7: Set State Filter
+            App-->>User: list available states
+            User->>App: enter state name(s)
+            App->>App: validate_states(input)
+            alt valid states
+                App->>App: set_state_filter(states)
+                App->>App: re-analyze_trends()
+                App-->>User: "✓ State filter set"
+            else invalid states
+                App-->>User: "⚠ Invalid state(s) ignored"
+            end
+        
+        else Option 8: Toggle Trend Mode
+            App->>App: toggle overall ↔ yoy
+            App-->>User: "✓ Trend mode set to [mode]"
+        
+        else Option 9: Clear Filters
+            App->>App: clear_all_filters()
+            App->>App: re-analyze_trends()
+            App-->>User: "✓ All filters cleared"
+        
+        else Option 10: Generate Report
+            User->>App: enter filename
+            App->>App: generate_html()
+            App->>FS: write to ../output/filename
+            FS-->>App: success
+            App-->>User: "Report saved to: [path]"
+        
+        else Option 11: List All
+            App-->>User: commodities, states, years
+        
+        else Option 0: Exit
+            App-->>User: "Goodbye!"
+        end
+    end
